@@ -19,6 +19,12 @@
           "notes": "Monthly $20; USD→EUR Frankfurter 0.91216 (2026-11-24)"
         },
         {
+          "vendor": "xAI",
+          "amount_eur": 18.24,
+          "project": "shared",
+          "notes": "Grok Build Pro monthly $20; USD→EUR Frankfurter 0.91216 (2026-11-24)"
+        },
+        {
           "vendor": "GitHub",
           "amount_eur": 3.65,
           "project": "shared",
