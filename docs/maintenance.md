@@ -17,6 +17,7 @@
 [ ] Open Dependabot PRs on staging — merge when CI is green
 [ ] Clear or explicitly waive high/critical Dependabot / code-scanning alerts
 [ ] Glance Grafana Costs (EUR) / AWS scrape and shared synthetics health (optional)
+[ ] Cost guardrail spot-check vs [`cost-guardrail.md`](cost-guardrail.md) — report only if ≥80% free-tier or trending over target
 [ ] Adaptive Metrics: Auto-apply still OFF; only DROP unused probe_/lambda_/unused CloudFront series (shared-obs README)
 ```
 
