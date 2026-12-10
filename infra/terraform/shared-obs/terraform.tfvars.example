@@ -22,5 +22,11 @@ stack_service_account_token = "glsa_…"
 # cloud_provider_access_token = "glc_…"
 # If AWS account already linked (e.g. by Block Drop), set resource_id and skip account create:
 # grafana_aws_account_resource_id = "…"
-# IAM External ID (only when creating account "platform"):
+# IAM External ID (only when creating account "platform" — Cloud Provider scrape):
 # grafana_aws_external_id = "…"
+
+# Shared CloudWatch data source (on-demand dashboard queries; ADR 0004)
+# enable_cloudwatch_datasource = true
+# Default External ID = Grafana Cloud stack id (NOT prometheus_user_id). Override only if
+# DS Settings /resources/external-id disagrees after apply:
+# grafana_cloudwatch_external_id = "1868427"
