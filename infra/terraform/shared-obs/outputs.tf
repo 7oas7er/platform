@@ -49,6 +49,26 @@ output "grafana_aws_external_id" {
   value       = local.create_grafana_aws_account ? local.grafana_aws_external_id : null
 }
 
+output "cloudwatch_datasource_uid" {
+  description = "Shared CloudWatch data source UID for app dashboards (null if disabled)."
+  value       = try(grafana_data_source.cloudwatch[0].uid, null)
+}
+
+output "cloudwatch_datasource_name" {
+  description = "Shared CloudWatch data source display name (null if disabled)."
+  value       = try(grafana_data_source.cloudwatch[0].name, null)
+}
+
+output "grafana_cloudwatch_ds_role_arn" {
+  description = "IAM role ARN for Grafana Assume Role on the shared CloudWatch DS."
+  value       = try(aws_iam_role.grafana_cloudwatch_ds[0].arn, null)
+}
+
+output "grafana_cloudwatch_ds_external_id" {
+  description = "External ID embedded in the shared CloudWatch DS role trust (stack id by default)."
+  value       = var.enable_cloudwatch_datasource ? local.grafana_cloudwatch_ds_external_id : null
+}
+
 output "github_plugin_slug" {
   description = "Installed GitHub datasource plugin slug."
   value       = grafana_cloud_plugin_installation.github.slug

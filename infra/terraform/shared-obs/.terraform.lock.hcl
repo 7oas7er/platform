@@ -34,6 +34,7 @@ provider "registry.terraform.io/grafana/grafana-adaptive-metrics" {
   constraints = "~> 0.4"
   hashes = [
     "h1:boOVUqK6v7y46XfaM0z/XRRHRZ/kBKCaqmLfl/8O5wg=",
+    "h1:xPkbW8vr4ac4HuDdFFjWBikF5xNj/RxRKf9KqF9UwaE=",
     "zh:0321daf23aebd5ee42677a19b11bbd18737299bdcaddf7a462424187c0d24789",
     "zh:24ae497782dff4d6efef03ab5382a60f50d7d6041fced2b1ba534bfaca36018f",
     "zh:5fb9faf4772ef77118cd87fe98dd069164f594bd39707389e096d35a735e5626",

@@ -4,13 +4,15 @@ Owns:
 
 - Infinity DS `infinity-cloudflare` (Cloudflare GraphQL for apps)
 - Infinity DS `infinity-platform` (platform cost dashboard; inline + Frankfurter FX)
+- Shared CloudWatch DS `cloudwatch-platform` (Grafana Assume Role; on-demand app/platform panels — [ADR 0004](../../../docs/adr/0004-shared-cloudwatch-datasource.md))
+- IAM role `shared-platform-grafana-cloudwatch-role` (trust External ID = stack id)
 - Cloud Provider scrape job `platform-aws-billing` (`AWS/Billing` → Prometheus)
 - Optional IAM role `shared-platform-grafana-cloudwatch-billing-role` (only if creating the Cloud Provider AWS account here)
 - Catalog plugin `grafana-github-datasource` (pinned)
 - Grafana folder **Platform** + dashboard **Platform — Costs (EUR)** ([ADR 0002](../../../docs/adr/0002-platform-cost-dashboard.md))
 - Optional Adaptive Metrics **DROP-only** rules (`adaptive_metrics.tf`; off by default)
 
-App grafana roots create per-app GitHub data sources (`github-block-drop`, `github-netrunner`) and must **not** install the plugin, recreate Infinity UIDs above, or recreate the platform cost dashboard.
+App grafana roots create per-app GitHub data sources (`github-block-drop`, `github-netrunner`) and must **not** install the plugin, recreate Infinity / CloudWatch UIDs above, or recreate the platform cost dashboard.
 
 ## Apply
 
@@ -22,11 +24,22 @@ terraform apply
 
 Copy the Cloudflare analytics probe script usage from Block Drop / Netrunner grafana READMEs; token lives here.
 
+## Shared CloudWatch data source (on-demand)
+
+UID **`cloudwatch-platform`** (name `AWS CloudWatch`). Toggle: `enable_cloudwatch_datasource` (default `true`).
+
+- Auth: **Grafana Assume Role** → IAM `shared-platform-grafana-cloudwatch-role`
+- Trust External ID defaults to the Grafana Cloud **stack id** (not `prometheus_user_id`)
+- Default region: `eu-north-1`; set panel region to `us-east-1` for CloudFront / Billing metrics
+- Org RCP must allow Grafana Labs `008923505280` to `sts:AssumeRole` (same as scrapes)
+
+Apps should point CloudWatch panels at this UID, then set `enable_cloudwatch_scrape = false` in their grafana tfvars and apply so Cloud Provider GMD idle cost drops. Do **not** recreate this DS in app roots.
+
 ## Cost dashboard (EUR)
 
 ### AWS (automated via Cloud Provider scrape)
 
-Uses the **same auth path as app CloudWatch scrape** (not a CloudWatch data source). A CW DS with `grafana_assume_role` failed on this stack with `get credentials: failed`.
+Billing still uses the **Cloud Provider scrape** path (same as historical app CloudWatch scrapes). A prior CloudWatch DS attempt for billing failed because the IAM trust used `prometheus_user_id` instead of the Grafana Assume Role stack External ID — fixed for the shared live DS under ADR 0004; billing stays on scrape for continuity.
 
 1. **One-time** in AWS Billing → Billing preferences → enable **Receive CloudWatch Billing Alerts**.
 2. Org RCP must allow Grafana Labs account `008923505280` to `sts:AssumeRole`.

@@ -90,6 +90,30 @@ variable "grafana_aws_external_id" {
   nullable    = true
 }
 
+variable "enable_cloudwatch_datasource" {
+  description = <<-EOT
+    Create shared CloudWatch data source (uid cloudwatch-platform) + IAM role for
+    Grafana Assume Role. Apps point year / OriginLatency / Lambda panels at this UID
+    and can set enable_cloudwatch_scrape=false to stop Cloud Provider GMD spend.
+    Org RCP must allow Grafana Labs account 008923505280 to sts:AssumeRole.
+  EOT
+  type        = bool
+  default     = true
+}
+
+variable "grafana_cloudwatch_external_id" {
+  description = <<-EOT
+    Optional override for the CloudWatch DS IAM trust sts:ExternalId.
+    Defaults to the Grafana Cloud stack id (data.grafana_cloud_stack.platform.id).
+    Do NOT use prometheus_user_id here — that ID is only for Cloud Provider scrape roles.
+    Confirm via CloudWatch DS Settings instructions box or
+    GET /api/datasources/uid/cloudwatch-platform/resources/external-id after apply.
+  EOT
+  type        = string
+  default     = null
+  nullable    = true
+}
+
 variable "enable_adaptive_metrics_drops" {
   description = <<-EOT
     Manage Adaptive Metrics DROP-only rules via grafana/grafana-adaptive-metrics.
