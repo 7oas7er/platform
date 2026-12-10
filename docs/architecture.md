@@ -25,12 +25,13 @@
 |---------|--------|
 | Zone rulesets (origin-verify, cache, redirects, rate-limit) + HTTPS/TLS (SSL Full strict, Always Use HTTPS, HSTS, min TLS 1.2, DNSSEC) + Free security toggles (leaked-credentials; optional Bot Fight Mode; Client-side security via API companion) + zone email auth (SPF/DMARC) and optional Cloudflare Email Routing (inbound) | platform `shared-edge` |
 | Shared Grafana Infinity DS + GitHub **plugin** | platform `shared-obs` |
+| Shared CloudWatch DS (`cloudwatch-platform`; Grafana Assume Role) | platform `shared-obs` (ADR 0004) |
 | Platform cost overview (EUR; non-AWS feed + live AWS Billing total + by service) | platform `shared-obs` |
 | Adaptive Metrics DROP-only rules (opt-in; Auto-apply off) | platform `shared-obs` |
 | Outbound mail identity (SES domain identity, DKIM, MAIL FROM + DNS) | platform `shared-mail` (ADR 0003) |
 | App DNS (host CNAMEs) | each app `infra/terraform/cloudflare` |
 | App AWS (S3, CloudFront, IAM deploy/plan, Lambda…) | each app `infra/terraform/aws` |
-| App Grafana (folder, dashboard, synthetics, CW scrape, per-app GitHub DS) | each app `infra/terraform/grafana` |
+| App Grafana (folder, dashboard, synthetics, optional CW scrape, per-app GitHub DS) | each app `infra/terraform/grafana` |
 | Site content + CI deploy | each app repo |
 
 ## Same AWS account, separate tags
@@ -42,7 +43,7 @@ Apps may share one AWS account. Always tag taggable resources with `Project=<slu
 1. Clone / copy an app template (e.g. Block Drop); keep `app-*` Cursor rules.
 2. Fresh Terraform state bucket/keys; never reuse another app’s state keys.
 3. App Cloudflare root = **DNS only**; add origin-verify secrets for new hosts in platform `shared-edge`.
-4. App Grafana = dashboards/synthetics/CW/GitHub DS only; do **not** recreate Infinity, the GitHub plugin, or the platform cost dashboard.
+4. App Grafana = dashboards/synthetics/optional CW scrape/GitHub DS only; do **not** recreate Infinity, the GitHub plugin, the shared CloudWatch DS (`cloudwatch-platform`), or the platform cost dashboard.
 5. Document the app → platform dependency in the app’s ADR (mirror of platform ADR 0001).
 
-Canonical decision records: [adr/0001-shared-edge-and-obs.md](adr/0001-shared-edge-and-obs.md), [adr/0002-platform-cost-dashboard.md](adr/0002-platform-cost-dashboard.md).
+Canonical decision records: [adr/0001-shared-edge-and-obs.md](adr/0001-shared-edge-and-obs.md), [adr/0002-platform-cost-dashboard.md](adr/0002-platform-cost-dashboard.md), [adr/0004-shared-cloudwatch-datasource.md](adr/0004-shared-cloudwatch-datasource.md).

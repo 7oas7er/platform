@@ -40,6 +40,6 @@ resource "grafana_data_source" "platform_infinity" {
   })
 }
 
-# AWS billing is scraped by Cloud Provider (cloudwatch.tf) into Prometheus — no
-# CloudWatch data source. grafana_assume_role on a CW DS failed with
-# "get credentials: failed" on this stack; scrape uses the working auth path.
+# AWS billing stays on Cloud Provider scrape → Prometheus (cloudwatch.tf).
+# Live CloudWatch queries for app dashboards: shared DS uid cloudwatch-platform
+# (cloudwatch_datasource.tf, ADR 0004).
