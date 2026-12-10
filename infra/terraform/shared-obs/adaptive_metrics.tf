@@ -51,7 +51,7 @@ resource "grafana-adaptive-metrics_rule" "drop_exact" {
 
   metric = each.value
   # Omit match_type = "exact": API omits it for the default; setting it causes perpetual plan drift (upstream #64).
-  drop   = true
+  drop = true
 }
 
 resource "grafana-adaptive-metrics_rule" "drop_prefix" {
