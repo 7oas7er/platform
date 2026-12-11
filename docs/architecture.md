@@ -38,6 +38,10 @@
 
 Apps may share one AWS account. Always tag taggable resources with `Project=<slug>` (`blockdrop`, `netrunner`, `dressme`, `homepage`, `fuboot-tours`, `long-way-home`, `platform`, …) plus `Environment` so Cost Explorer / console filters stay sane.
 
+## Cost guardrail
+
+Low AWS spend is a design constraint. Monthly EUR target (placeholder until Frank confirms), free-tier 80% flags, estimate-before-always-on rule, PR cost template, and agent stop-the-line behavior: **[cost-guardrail.md](cost-guardrail.md)** (ADR 0005). Prefer live data sources over scrapes; alarms only when actionable; static over Lambda.
+
 ## New app checklist (platform-aware)
 
 1. Clone / copy an app template (e.g. Block Drop); keep `app-*` Cursor rules.
@@ -46,4 +50,4 @@ Apps may share one AWS account. Always tag taggable resources with `Project=<slu
 4. App Grafana = dashboards/synthetics/optional CW scrape/GitHub DS only; do **not** recreate Infinity, the GitHub plugin, the shared CloudWatch DS (`cloudwatch-platform`), or the platform cost dashboard.
 5. Document the app → platform dependency in the app’s ADR (mirror of platform ADR 0001).
 
-Canonical decision records: [adr/0001-shared-edge-and-obs.md](adr/0001-shared-edge-and-obs.md), [adr/0002-platform-cost-dashboard.md](adr/0002-platform-cost-dashboard.md), [adr/0004-shared-cloudwatch-datasource.md](adr/0004-shared-cloudwatch-datasource.md).
+Canonical decision records: [adr/0001-shared-edge-and-obs.md](adr/0001-shared-edge-and-obs.md), [adr/0002-platform-cost-dashboard.md](adr/0002-platform-cost-dashboard.md), [adr/0004-shared-cloudwatch-datasource.md](adr/0004-shared-cloudwatch-datasource.md), [adr/0005-aws-cost-guardrail.md](adr/0005-aws-cost-guardrail.md).
