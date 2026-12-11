@@ -40,7 +40,7 @@ Apps may share one AWS account. Always tag taggable resources with `Project=<slu
 
 ## Cost guardrail
 
-Low AWS spend is a design constraint. Monthly EUR target (placeholder until Frank confirms), free-tier 80% flags, estimate-before-always-on rule, PR cost template, and agent stop-the-line behavior: **[cost-guardrail.md](cost-guardrail.md)** (ADR 0005). Prefer live data sources over scrapes; alarms only when actionable; static over Lambda.
+Low AWS spend is a design constraint. Monthly EUR target **€10** (gross usage; credits excluded), free-tier 80% flags, estimate-before-always-on rule, PR cost template, and agent stop-the-line behavior (flag designs that would very likely break €10/mo for Frank’s decision): **[cost-guardrail.md](cost-guardrail.md)** (ADR 0005). Prefer live data sources over scrapes; alarms only when actionable; static over Lambda.
 
 ## New app checklist (platform-aware)
 
