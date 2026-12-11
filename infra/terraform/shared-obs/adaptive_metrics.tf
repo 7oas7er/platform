@@ -49,9 +49,9 @@ provider "grafana-adaptive-metrics" {
 resource "grafana-adaptive-metrics_rule" "drop_exact" {
   for_each = local.adaptive_metrics_enabled ? toset(local.adaptive_metrics_drop_exact) : toset([])
 
-  metric     = each.value
-  match_type = "exact"
-  drop       = true
+  metric = each.value
+  # Omit match_type = "exact": API omits it for the default; setting it causes perpetual plan drift (upstream #64).
+  drop = true
 }
 
 resource "grafana-adaptive-metrics_rule" "drop_prefix" {

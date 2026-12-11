@@ -25,6 +25,7 @@ This repo is the **shared platform** for isolated app repositories (Block Drop, 
 3. [ ] No secrets or state files staged.
 4. [ ] If Terraform changed: remind Frank to `plan` / `apply` locally; warn about ForceNew on Cloudflare ruleset **names**.
 5. [ ] If a new shared host is added: update `shared-edge` origin-verify + cache rules and tfvars.example.
+6. [ ] Cost: if the change can affect AWS or Grafana Free spend, follow [docs/cost-guardrail.md](docs/cost-guardrail.md) (estimate monthly EUR + free-tier impact; raise concern / cheaper option before implementing paths that could breach the target or ≥80% free-tier flags).
 
 ## Explicit non-goals
 
