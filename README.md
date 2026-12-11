@@ -2,7 +2,7 @@
 
 Shared infrastructure for **isolated app repositories**. Apps (Block Drop, Netrunner, DressMe, Homepage, FUBoot Tours, long-way-home, …) each own their product and AWS site stack; this repo owns multi-tenant Cloudflare zone policy and shared Grafana Free objects.
 
-**Architecture:** [docs/architecture.md](docs/architecture.md) · **ADRs:** [0001](docs/adr/0001-shared-edge-and-obs.md) · [0002 costs EUR](docs/adr/0002-platform-cost-dashboard.md) · **Agents:** [AGENTS.md](AGENTS.md) · **Security floor:** [docs/github-branch-protection.md](docs/github-branch-protection.md) · **Secrets:** [SECURITY.md](SECURITY.md) · **Maintenance:** [docs/maintenance.md](docs/maintenance.md) · **IaC policy:** [docs/iac-policy.md](docs/iac-policy.md) · **CodeQL:** [docs/codeql.md](docs/codeql.md) · **Tools:** [tools/](tools/) (Bitwarden tfvars helpers — no secrets in scripts)
+**Architecture:** [docs/architecture.md](docs/architecture.md) · **ADRs:** [0001](docs/adr/0001-shared-edge-and-obs.md) · [0002 costs EUR](docs/adr/0002-platform-cost-dashboard.md) · [0004 shared CW DS](docs/adr/0004-shared-cloudwatch-datasource.md) · [0005 cost guardrail](docs/adr/0005-aws-cost-guardrail.md) · **Cost guardrail:** [docs/cost-guardrail.md](docs/cost-guardrail.md) · **Agents:** [AGENTS.md](AGENTS.md) · **Security floor:** [docs/github-branch-protection.md](docs/github-branch-protection.md) · **Secrets:** [SECURITY.md](SECURITY.md) · **Maintenance:** [docs/maintenance.md](docs/maintenance.md) · **IaC policy:** [docs/iac-policy.md](docs/iac-policy.md) · **CodeQL:** [docs/codeql.md](docs/codeql.md) · **Tools:** [tools/](tools/) (Bitwarden tfvars helpers — no secrets in scripts)
 
 ```text
 app repos ──► 7oas7er/platform   (never app ──► app)
