@@ -40,6 +40,7 @@ terraform import cloudflare_zone_setting.ssl "${ZONE}/ssl"
 # terraform import cloudflare_zone_setting.min_tls_version "${ZONE}/min_tls_version"
 # terraform import cloudflare_zone_setting.security_header "${ZONE}/security_header"
 # terraform import cloudflare_zone_dnssec.zone "${ZONE}"
+# HTTP/3, Smart Tiered Cache, apex→www CNAME: covered by imports.tf (import-only on first plan).
 # Leaked credentials: prefer terraform apply (creates/aligns enabled=true).
 # If the provider supports import in your locked version:
 # terraform import cloudflare_leaked_credential_check.zone "${ZONE}"

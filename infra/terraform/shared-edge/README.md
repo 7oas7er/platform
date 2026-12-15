@@ -2,12 +2,17 @@
 
 Owns the only zone rulesets for origin-verify, cache, redirects, rate-limit, and zone
 HTTPS/TLS settings (SSL Full strict, Always Use HTTPS, HSTS, min TLS 1.2, DNSSEC),
-plus Free security toggles (leaked-credentials detection; optional Bot Fight Mode),
-plus zone **email auth** (SPF / DMARC) and optional **Cloudflare Email Routing**
-(inbound forward — not mailbox hosting).
+HTTP/3 and Smart Tiered Cache (SoT **off** — enable later recommended), security
+toggles (leaked-credentials detection; optional Bot Fight Mode default off), the
+**apex CNAME → www**, plus zone **email auth** (SPF / DMARC) and optional
+**Cloudflare Email Routing** (inbound forward — not mailbox hosting).
+
+Cloudflare zone plan is **Pro Website** (`plan.legacy_id=pro`). Rate-limit and
+related knobs stay Free-compatible so rules remain portable.
 
 App repos must manage **DNS only** for app hosts (Block Drop / Netrunner / DressMe /
-Homepage / FUBoot Tours / long-way-home Cloudflare roots). Apex email TXT/MX lives here.
+Homepage / FUBoot Tours / long-way-home Cloudflare roots). Apex email TXT/MX and the
+apex→www CNAME live here.
 
 ### Adding long-way-home hosts (local apply)
 
@@ -45,7 +50,9 @@ terraform plan
 terraform apply
 ```
 
-If the dashboard already differs from these defaults, import before the first apply:
+`imports.tf` adopts live HTTP/3, Smart Tiered Cache, and the apex→www CNAME on the
+first local plan/apply (import-only when config matches). For other settings already
+set in the dashboard, import before the first apply:
 
 ```bash
 ZONE=701810fff825f90c0eea671970a0cc9e
@@ -54,6 +61,10 @@ terraform import cloudflare_zone_setting.min_tls_version "${ZONE}/min_tls_versio
 terraform import cloudflare_zone_setting.security_header "${ZONE}/security_header"
 terraform import cloudflare_zone_dnssec.zone "${ZONE}"
 ```
+
+HTTP/3 and Smart Tiered Cache are managed **off** to match live. Recommendation:
+enable both later (better latency / cache hit rate) in a deliberate change — do not
+flip them in a drive-by apply.
 
 ### After apply — DNSSEC DS at registrar
 
@@ -86,9 +97,11 @@ curl -sS -X PUT "https://api.cloudflare.com/client/v4/zones/${ZONE_ID:-701810fff
 
 ### Bot Fight Mode
 
-Defaults **off** (`enable_bot_fight_mode = false`). Do not flip on without checking
-Grafana synthetics, curl probes, and `/api/scores` — Free BFM is zone-wide and
-cannot be skipped with WAF rules.
+Defaults **off** (`enable_bot_fight_mode = false`; resource `count=0`). Live value was
+unreadable on the 2026-12-15 I2 pass (API 403 — token lacks Bot Management Read);
+SoT stays off until a widened token can confirm. Do not flip on without checking
+Grafana synthetics, curl probes, and `/api/scores` — BFM is zone-wide and cannot be
+skipped with WAF rules on lower plans.
 
 ### Email auth + optional Email Routing
 

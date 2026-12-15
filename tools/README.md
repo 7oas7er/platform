@@ -22,7 +22,7 @@ Prints updated paths only (never the token). Does **not** apply Terraform and do
 
 Until the Cloudflare Terraform provider exposes a zone-level Page Shield enable
 resource ([#7006](https://github.com/cloudflare/terraform-provider-cloudflare/issues/7006)),
-turn on Free continuous script monitoring with:
+turn on continuous script monitoring with:
 
 ```bash
 export CLOUDFLARE_API_TOKEN=…   # needs Page Shield or Zone Settings Write
