@@ -18,7 +18,7 @@ Apps need coarse, on-open CloudWatch panels (year windows, OriginLatency, Lambda
    - `authType = grafana_assume_role` (no long-lived access keys)
    - Default region `eu-north-1`; panels set `us-east-1` when querying CloudFront / Billing
    - `usePerDatasourceExternalId = false` so IAM trusts the stable stack-level External ID
-2. **IAM role** `shared-platform-grafana-cloudwatch-role` in the workload account, tagged `Project=platform`, least-privilege `cloudwatch:GetMetricData` / `GetMetricStatistics` / `ListMetrics`, trust Grafana Labs `008923505280` with `sts:ExternalId` = stack id (override via `grafana_cloudwatch_external_id` if needed).
+2. **IAM role** `shared-platform-grafana-cloudwatch-role` in the workload account, tagged `Project=platform`, least-privilege CloudWatch metrics (`GetMetricData` / `GetMetricStatistics` / `ListMetrics`) plus CloudWatch Logs read for the DS log browser / Insights (`DescribeLogGroups`, `GetLogGroupFields`, `StartQuery`, `StopQuery`, `GetQueryResults`, `GetLogEvents`, `FilterLogEvents`). Trust Grafana Labs `008923505280` with `sts:ExternalId` = stack id (override via `grafana_cloudwatch_external_id` if needed).
 3. **Keep** Cloud Provider scrape for platform billing (`platform-aws-billing`) and the per-app scrape toggle (`enable_cloudwatch_scrape`) until each app migrates panels and pauses its scrape.
 4. Apps **must not** create a second account-wide CloudWatch DS; they reference UID `cloudwatch-platform` like `infinity-cloudflare`.
 
