@@ -30,6 +30,7 @@ UID **`cloudwatch-platform`** (name `AWS CloudWatch`). Toggle: `enable_cloudwatc
 
 - Auth: **Grafana Assume Role** → IAM `shared-platform-grafana-cloudwatch-role`
 - Trust External ID defaults to the Grafana Cloud **stack id** (not `prometheus_user_id`)
+- IAM: metrics (`GetMetricData` / `GetMetricStatistics` / `ListMetrics`) + Logs read (`DescribeLogGroups`, Insights query APIs, `GetLogEvents` / `FilterLogEvents`)
 - Default region: `eu-north-1`; set panel region to `us-east-1` for CloudFront / Billing metrics
 - Org RCP must allow Grafana Labs `008923505280` to `sts:AssumeRole` (same as scrapes)
 
