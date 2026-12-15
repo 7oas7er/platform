@@ -133,7 +133,7 @@ variable "longwayhome_prod_origin_verify_secret" {
 }
 
 variable "api_rate_limit_period_seconds" {
-  description = "Counting window for /api/scores rate limiting (Free: must be 10)."
+  description = "Counting window for /api/scores rate limiting (Free-compatible default: 10)."
   type        = number
   default     = 10
 
@@ -155,7 +155,7 @@ variable "api_rate_limit_requests_per_period" {
 }
 
 variable "api_rate_limit_mitigation_timeout_seconds" {
-  description = "Mitigation timeout after threshold (Free: must be 10)."
+  description = "Mitigation timeout after threshold (Free-compatible default: 10)."
   type        = number
   default     = 10
 
@@ -167,8 +167,9 @@ variable "api_rate_limit_mitigation_timeout_seconds" {
 
 variable "enable_bot_fight_mode" {
   description = <<-EOT
-    Bot Fight Mode (zone-wide JS challenges). Default false: Free BFM cannot be
-    skipped via WAF rules and commonly breaks Grafana synthetics, curl health
+    Bot Fight Mode (zone-wide JS challenges). Default false: SoT stays off;
+    live bot_management was unreadable without Bot Management Read on the API
+    token (I2 2026-12-15). BFM commonly breaks Grafana synthetics, curl health
     probes, headless CI, and non-browser /api clients. Set true only after an
     explicit opt-in and post-apply synthetic/API checks.
   EOT

@@ -1,16 +1,17 @@
-# Cloudflare Free: one rate-limit rule, path-only expression, 10s periods.
+# One rate-limit rule, path-only expression, 10s periods (Free-compatible
+# constraints retained on Pro Website so the rule stays portable).
 resource "cloudflare_ruleset" "rate_limit" {
   zone_id = local.zone_id
   # Keep name identical to live Cloudflare ruleset — renaming ForceNew-replaces the ruleset.
   name        = "Block Drop rate limiting"
-  description = "IP rate limit for Block Drop /api/scores (Cloudflare Free constraints)."
+  description = "IP rate limit for Block Drop /api/scores (Free-compatible constraints)."
   kind        = "zone"
   phase       = "http_ratelimit"
 
   rules = [
     {
       ref         = "block_drop_api_scores_ip"
-      description = "Rate limit /api/scores by IP (Free: 10s window)"
+      description = "Rate limit /api/scores by IP (10s window)"
       expression  = "(http.request.uri.path eq \"/api/scores\")"
       action      = "block"
       ratelimit = {

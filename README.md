@@ -2,7 +2,7 @@
 
 Shared infrastructure for **isolated app repositories**. Apps (Block Drop, Netrunner, DressMe, Homepage, FUBoot Tours, long-way-home, …) each own their product and AWS site stack; this repo owns multi-tenant Cloudflare zone policy and shared Grafana Free objects.
 
-**Architecture:** [docs/architecture.md](docs/architecture.md) · **ADRs:** [0001](docs/adr/0001-shared-edge-and-obs.md) · [0002 costs EUR](docs/adr/0002-platform-cost-dashboard.md) · [0004 shared CW DS](docs/adr/0004-shared-cloudwatch-datasource.md) · [0005 cost guardrail](docs/adr/0005-aws-cost-guardrail.md) · **Cost guardrail:** [docs/cost-guardrail.md](docs/cost-guardrail.md) · **Agents:** [AGENTS.md](AGENTS.md) · **Security floor:** [docs/github-branch-protection.md](docs/github-branch-protection.md) · **Secrets:** [SECURITY.md](SECURITY.md) · **Maintenance:** [docs/maintenance.md](docs/maintenance.md) · **IaC policy:** [docs/iac-policy.md](docs/iac-policy.md) · **CodeQL:** [docs/codeql.md](docs/codeql.md) · **Tools:** [tools/](tools/) (Bitwarden tfvars helpers — no secrets in scripts)
+**Architecture:** [docs/architecture.md](docs/architecture.md) · **ADRs:** [0001](docs/adr/0001-shared-edge-and-obs.md) · [0002 costs EUR](docs/adr/0002-platform-cost-dashboard.md) · [0003 shared mail](docs/adr/0003-shared-outbound-mail-identity.md) · [0004 shared CW DS](docs/adr/0004-shared-cloudwatch-datasource.md) · [0005 cost guardrail](docs/adr/0005-aws-cost-guardrail.md) · **Cost guardrail:** [docs/cost-guardrail.md](docs/cost-guardrail.md) · **Agents:** [AGENTS.md](AGENTS.md) · **Security floor:** [docs/github-branch-protection.md](docs/github-branch-protection.md) · **Secrets:** [SECURITY.md](SECURITY.md) · **Maintenance:** [docs/maintenance.md](docs/maintenance.md) · **IaC policy:** [docs/iac-policy.md](docs/iac-policy.md) · **CodeQL:** [docs/codeql.md](docs/codeql.md) · **Tools:** [tools/](tools/) (Bitwarden tfvars helpers — no secrets in scripts)
 
 ```text
 app repos ──► 7oas7er/platform   (never app ──► app)
@@ -13,7 +13,8 @@ app repos ──► 7oas7er/platform   (never app ──► app)
 | Path | Role |
 |------|------|
 | [`infra/terraform/bootstrap`](infra/terraform/bootstrap/) | S3 state bucket for platform Terraform roots |
-| [`infra/terraform/shared-edge`](infra/terraform/shared-edge/) | Zone rulesets: origin-verify, cache, redirects, rate-limit, SSL/HTTPS/HSTS/DNSSEC, Free security toggles, email auth + optional Email Routing |
+| [`infra/terraform/shared-edge`](infra/terraform/shared-edge/) | Zone rulesets: origin-verify, cache, redirects, rate-limit, SSL/HTTPS/HSTS/DNSSEC, HTTP/3 + Smart Tiered Cache (SoT off), security toggles, apex→www CNAME, email auth + optional Email Routing |
+| [`infra/terraform/shared-mail`](infra/terraform/shared-mail/) | Shared outbound mail identity (SES domain + DKIM/MAIL FROM DNS — ADR 0003) |
 | [`infra/terraform/shared-obs`](infra/terraform/shared-obs/) | Shared Grafana Infinity DS + GitHub plugin + platform cost dashboard (EUR) |
 | [`tools/`](tools/) | Non-TF helpers (Client-side security; Bitwarden ↔ tfvars; Grafana GitHub PAT rotate) — see [`tools/README.md`](tools/README.md) |
 | [`.cursor/rules/`](.cursor/rules/) | Platform Cursor rules (`platform-core`) |
@@ -30,7 +31,7 @@ app repos ──► 7oas7er/platform   (never app ──► app)
 
 - Feature work → PR into **`staging`**.
 - Promote platform config by merging **`staging` → `main`** when asked.
-- This is **not an app**: there is no site deploy to AWS stg/prod and no GitHub Environments for buckets/distributions. Changes here are shared-edge / shared-obs / bootstrap Terraform (local apply).
+- This is **not an app**: there is no site deploy to AWS stg/prod and no GitHub Environments for buckets/distributions. Changes here are shared-edge / shared-mail / shared-obs / bootstrap Terraform (local apply).
 
 ## CI/CD
 
@@ -59,6 +60,8 @@ cd ../shared-edge && cp terraform.tfvars.example terraform.tfvars   # fill secre
 terraform init && terraform apply
 # Client-side security (Page Shield) — no TF resource yet
 ../../../tools/enable-client-side-security
+cd ../shared-mail && cp terraform.tfvars.example terraform.tfvars   # fill secrets
+terraform init && terraform apply
 cd ../shared-obs && cp terraform.tfvars.example terraform.tfvars
 terraform init && terraform apply
 ```
@@ -67,12 +70,14 @@ Roots (separate state):
 
 - `infra/terraform/bootstrap`
 - `infra/terraform/shared-edge`
+- `infra/terraform/shared-mail`
 - `infra/terraform/shared-obs`
 
 Never commit `.tfstate`, `terraform.tfvars`, API tokens, or AWS keys. Setup notes:
 
 - [Architecture](docs/architecture.md)
 - [shared-edge README](infra/terraform/shared-edge/README.md)
+- [shared-mail README](infra/terraform/shared-mail/README.md)
 - [shared-obs README](infra/terraform/shared-obs/README.md)
 - [bootstrap README](infra/terraform/bootstrap/README.md)
 - One-time move from Block Drop state: [docs/MIGRATION.md](docs/MIGRATION.md)
