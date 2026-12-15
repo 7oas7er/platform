@@ -26,7 +26,8 @@ provider "aws" {
 
   default_tags {
     tags = {
-      Project = "platform"
+      Environment = "shared"
+      Project     = "platform"
     }
   }
 }
