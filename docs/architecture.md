@@ -23,7 +23,7 @@
 
 | Concern | Owner |
 |---------|--------|
-| Zone rulesets (origin-verify, cache, redirects, rate-limit) + HTTPS/TLS (SSL Full strict, Always Use HTTPS, HSTS, min TLS 1.2, DNSSEC) + Free security toggles (leaked-credentials; optional Bot Fight Mode; Client-side security via API companion) + zone email auth (SPF/DMARC) and optional Cloudflare Email Routing (inbound) | platform `shared-edge` |
+| Zone rulesets (origin-verify, cache, redirects, rate-limit) + HTTPS/TLS (SSL Full strict, Always Use HTTPS, HSTS, min TLS 1.2, DNSSEC) + HTTP/3 and Smart Tiered Cache (SoT off; enable later recommended) + security toggles (leaked-credentials; optional Bot Fight Mode default off; Client-side security via API companion) + apex CNAME → www + zone email auth (SPF/DMARC) and optional Cloudflare Email Routing (inbound). Cloudflare plan: **Pro Website** | platform `shared-edge` |
 | Shared Grafana Infinity DS + GitHub **plugin** | platform `shared-obs` |
 | Shared CloudWatch DS (`cloudwatch-platform`; Grafana Assume Role) | platform `shared-obs` (ADR 0004) |
 | Platform cost overview (EUR; non-AWS feed + live AWS Billing total + by service) | platform `shared-obs` |
@@ -40,7 +40,7 @@ Apps may share one AWS account. Always tag taggable resources with `Project=<slu
 
 ## Cost guardrail
 
-Low AWS spend is a design constraint. Monthly EUR target (placeholder until Frank confirms), free-tier 80% flags, estimate-before-always-on rule, PR cost template, and agent stop-the-line behavior: **[cost-guardrail.md](cost-guardrail.md)** (ADR 0005). Prefer live data sources over scrapes; alarms only when actionable; static over Lambda.
+Low AWS spend is a design constraint. Monthly EUR target **€10** (gross usage; credits excluded), free-tier 80% flags, estimate-before-always-on rule, PR cost template, and agent stop-the-line behavior (flag designs that would very likely break €10/mo for Frank’s decision): **[cost-guardrail.md](cost-guardrail.md)** (ADR 0005). Prefer live data sources over scrapes; alarms only when actionable; static over Lambda.
 
 ## New app checklist (platform-aware)
 

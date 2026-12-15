@@ -45,3 +45,18 @@ resource "cloudflare_zone_dnssec" "zone" {
   zone_id = local.zone_id
   status  = "active"
 }
+
+# HTTP/3 (QUIC) — managed at live value off (I2 2026-12-15). Enabling later is
+# recommended for latency; keep SoT explicit so console drift is visible.
+resource "cloudflare_zone_setting" "http3" {
+  zone_id    = local.zone_id
+  setting_id = "http3"
+  value      = "off"
+}
+
+# Smart Tiered Cache — managed at live value off (I2 2026-12-15). Enabling later
+# is recommended for cache hit rate; no flip in this change.
+resource "cloudflare_tiered_cache" "smart" {
+  zone_id = local.zone_id
+  value   = "off"
+}

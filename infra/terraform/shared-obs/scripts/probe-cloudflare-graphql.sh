@@ -49,7 +49,7 @@ RESP=$(curl -sS "https://api.cloudflare.com/client/v4/graphql" \
 
 echo "$RESP" | python3 -m json.tool
 
-# Free plan: firewallEventsAdaptiveGroups is typically disabled — warn loudly.
+# firewallEventsAdaptiveGroups may be disabled on lower plans — warn loudly.
 echo "$RESP" | python3 -c '
 import json, sys
 j = json.load(sys.stdin)
@@ -60,7 +60,7 @@ if not zones:
 groups = ((zones[0].get("settings") or {}).get("firewallEventsAdaptiveGroups")) or {}
 if not groups.get("enabled"):
     print(
-        "NOTE: firewallEventsAdaptiveGroups is disabled (expected on Cloudflare Free). "
+        "NOTE: firewallEventsAdaptiveGroups is disabled (often off on lower plans). "
         "Use httpRequestsAdaptiveGroups status 403/429 + firewallEventsAdaptive instead.",
         file=sys.stderr,
     )

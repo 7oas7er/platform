@@ -47,3 +47,14 @@ updates:
     labels:
       - dependencies
       - terraform
+
+  - package-ecosystem: terraform
+    directory: /infra/terraform/shared-mail
+    schedule:
+      interval: weekly
+      day: monday
+    target-branch: staging
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+      - terraform

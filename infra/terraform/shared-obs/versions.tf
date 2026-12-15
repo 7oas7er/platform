@@ -8,7 +8,7 @@ terraform {
     }
     grafana = {
       source  = "grafana/grafana"
-      version = "~> 4.0"
+      version = "~> 5.2"
     }
     grafana-adaptive-metrics = {
       source  = "grafana/grafana-adaptive-metrics"

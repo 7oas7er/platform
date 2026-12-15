@@ -5,10 +5,12 @@ Single source of truth for **spend targets**, **free-tier limits that matter**, 
 ## Monthly spend target
 
 ```text
-TARGET_EUR_PER_MONTH = 5
+TARGET_EUR_PER_MONTH = 10
 ```
 
-**PLACEHOLDER — confirm with Frank.** The line above is the only editable target. Until Frank replaces it with a real number, treat **€5 / month total AWS usage across all projects** (gross `RECORD_TYPE=Usage`, not net-after-credits) as the ceiling for design and PR estimates. Credits that zero the invoice do **not** raise the target.
+The line above is the only editable target. Treat **€10 / month total AWS usage across all projects** as the ceiling for design and PR estimates. Comparison is **gross usage** (`RECORD_TYPE=Usage`): **credits are excluded** — do not subtract credits or treat a net-zero invoice as under target.
+
+Frank may approve spending above €10/month when benefits are clear. Any design or situation that would **very likely break €10/month** must be pointed out to him with the decision it needs (cheaper option + whether to proceed anyway). Do not silently implement that path.
 
 Flag when forecast or MTD usage is **trending over** this target, or when any free-tier counter below is at **≥ 80%** of its limit.
 
@@ -53,7 +55,7 @@ Doc-only / no-infra PRs may mark the block `n/a`.
 
 ## Agent rule
 
-If a request (including an explicit ask for the costly option) **could push spend past `TARGET_EUR_PER_MONTH` or ≥ 80% of a free-tier limit**, **raise the concern and propose a cheaper option before implementing**. Do not silently implement the expensive path. Point at this file and the editable target line.
+If a request (including an explicit ask for the costly option) **could push spend past `TARGET_EUR_PER_MONTH` or ≥ 80% of a free-tier limit**, **raise the concern and propose a cheaper option before implementing**. Do not silently implement the expensive path. Point at this file and the editable target line. When a design would **very likely break €10/month**, tell Frank and present the decision (cheaper option vs approve higher spend) before implementing.
 
 ## Standing checks
 

@@ -39,7 +39,7 @@ jobs:
       validate_matrix: ${{ steps.flags.outputs.validate_matrix }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Filter paths
         id: filter
@@ -52,6 +52,8 @@ jobs:
               - 'infra/terraform/bootstrap/**'
             shared_edge:
               - 'infra/terraform/shared-edge/**'
+            shared_mail:
+              - 'infra/terraform/shared-mail/**'
             shared_obs:
               - 'infra/terraform/shared-obs/**'
             any:
@@ -66,11 +68,13 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "${{ steps.filter.outputs.workflow }}" = "true" ]; then
             bootstrap=true
             shared_edge=true
+            shared_mail=true
             shared_obs=true
             any=true
           else
             bootstrap=${{ steps.filter.outputs.bootstrap }}
             shared_edge=${{ steps.filter.outputs.shared_edge }}
+            shared_mail=${{ steps.filter.outputs.shared_mail }}
             shared_obs=${{ steps.filter.outputs.shared_obs }}
             any=${{ steps.filter.outputs.any }}
           fi
@@ -85,6 +89,9 @@ jobs:
           fi
           if [ "$shared_edge" = "true" ]; then
             append validate '{"root":"shared-edge","path":"infra/terraform/shared-edge"}'
+          fi
+          if [ "$shared_mail" = "true" ]; then
+            append validate '{"root":"shared-mail","path":"infra/terraform/shared-mail"}'
           fi
           if [ "$shared_obs" = "true" ]; then
             append validate '{"root":"shared-obs","path":"infra/terraform/shared-obs"}'
@@ -102,11 +109,11 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Checkout
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
-          terraform_version: "1.16.5"
+          terraform_version: "1.17.3"
           terraform_wrapper: false
       - name: terraform fmt -check
         run: terraform fmt -check -recursive infra/terraform
@@ -119,7 +126,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Checkov
         uses: bridgecrewio/checkov-action@fbad74212186c2f7e34d7c9ca11520926da12d14 # v12.3150.0
         with:
@@ -144,11 +151,11 @@ jobs:
         include: ${{ fromJson(needs.changes.outputs.validate_matrix) }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
-          terraform_version: "1.16.5"
+          terraform_version: "1.17.3"
           terraform_wrapper: false
       - name: terraform init (-backend=false)
         working-directory: ${{ matrix.path }}

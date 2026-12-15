@@ -38,6 +38,36 @@ data "aws_iam_policy_document" "grafana_cloudwatch_ds" {
     ]
     resources = ["*"]
   }
+
+  # Logs Insights / log group browser for the shared DS (Grafana docs).
+  # DescribeLogGroups + StopQuery have no resource type → Resource "*".
+  # Other Logs actions are scoped to all log groups/streams (shared multi-app DS).
+  # No Insight Rules (cloudwatch:GetInsightRuleReport).
+  statement {
+    sid    = "AllowDescribeAndStopLogQueries"
+    effect = "Allow"
+    actions = [
+      "logs:DescribeLogGroups",
+      "logs:StopQuery",
+    ]
+    resources = ["*"]
+  }
+
+  statement {
+    sid    = "AllowCloudWatchLogsQueries"
+    effect = "Allow"
+    actions = [
+      "logs:GetLogGroupFields",
+      "logs:StartQuery",
+      "logs:GetQueryResults",
+      "logs:GetLogEvents",
+      "logs:FilterLogEvents",
+    ]
+    resources = [
+      "arn:aws:logs:*:*:log-group:*",
+      "arn:aws:logs:*:*:log-group:*:*",
+    ]
+  }
 }
 
 resource "aws_iam_role" "grafana_cloudwatch_ds" {
