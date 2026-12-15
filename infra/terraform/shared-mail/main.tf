@@ -67,6 +67,12 @@ data "aws_caller_identity" "current" {}
 resource "aws_sesv2_configuration_set" "transactional" {
   configuration_set_name = "platform-transactional"
 
+  # SES now always returns DeliveryOptions (SharedPoolDeliveryMode=ACCOUNT) even when
+  # unset. Provider <6.76 flattens that to max_delivery_seconds=0 and plans
+  # 0 -> null when this block is omitted (hashicorp/terraform-provider-aws#51115).
+  # Empty block matches refreshed state without changing delivery behaviour.
+  delivery_options {}
+
   reputation_options {
     reputation_metrics_enabled = true
   }
