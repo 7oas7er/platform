@@ -23,7 +23,7 @@
 
 | Concern | Owner |
 |---------|--------|
-| Zone rulesets (origin-verify, cache, redirects, rate-limit) + HTTPS/TLS (SSL Full strict, Always Use HTTPS, HSTS, min TLS 1.2, DNSSEC) + Free security toggles (leaked-credentials; optional Bot Fight Mode; Client-side security via API companion) + zone email auth (SPF/DMARC) and optional Cloudflare Email Routing (inbound) | platform `shared-edge` |
+| Zone rulesets (origin-verify, cache, redirects, rate-limit) + HTTPS/TLS (SSL Full strict, Always Use HTTPS, HSTS, min TLS 1.2, DNSSEC) + HTTP/3 and Smart Tiered Cache (SoT off; enable later recommended) + security toggles (leaked-credentials; optional Bot Fight Mode default off; Client-side security via API companion) + apex CNAME → www + zone email auth (SPF/DMARC) and optional Cloudflare Email Routing (inbound). Cloudflare plan: **Pro Website** | platform `shared-edge` |
 | Shared Grafana Infinity DS + GitHub **plugin** | platform `shared-obs` |
 | Shared CloudWatch DS (`cloudwatch-platform`; Grafana Assume Role) | platform `shared-obs` (ADR 0004) |
 | Platform cost overview (EUR; non-AWS feed + live AWS Billing total + by service) | platform `shared-obs` |
